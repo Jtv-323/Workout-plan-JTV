@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>4-Week Bodyweight Resistance Training Plan</title>
+	<style>
+		body {
+			font-family: "Helvetica", Arial, sans-serif;
+			background-color: #f9f9f9;
+			color: #222;
+			margin: 0;
+			padding: 0;
+			line-height: 1.5;
+		}
+
+		header {
+			text-align: center;
+			background: #ffffff;
+			padding: 1rem;
+			box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+		}
+
+		h1 {
+			font-size: 1.4rem;
+			margin: 0.5rem 0;
+		}
+
+		h2 {
+			font-size: 1.1rem;
+			margin-top: 1rem;
+		}
+
+		.container {
+			padding: 1rem;
+			max-width: 700px;
+			margin: auto;
+		}
+
+		.workout {
+			background: #fff;
+			border-radius: 8px;
+			box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+			padding: 1rem;
+			margin-bottom: 1.2rem;
+		}
+
+		ul {
+			margin: 0.5rem 0 0 1.2rem;
+		}
+
+		li {
+			margin: 0.3rem 0;
+		}
+
+		table {
+			width: 100%;
+			border-collapse: collapse;
+			margin-top: 0.5rem;
+		}
+
+		th,
+		td {
+			border: 1px solid #ccc;
+			padding: 0.5rem;
+			text-align: center;
+			font-size: 0.9rem;
+		}
+
+		th {
+			background: #eaeaea;
+		}
+
+		textarea {
+			width: 95%;
+			height: 40px;
+			border: 1px solid #ccc;
+			border-radius: 5px;
+			resize: none;
+			padding: 4px;
+			font-size: 0.9rem;
+		}
+
+		input[type="checkbox"] {
+			width: 20px;
+			height: 20px;
+		}
+
+		.progress-container {
+			background: #e0e0e0;
+			border-radius: 20px;
+			width: 100%;
+			height: 25px;
+			margin: 1rem 0;
+			overflow: hidden;
+		}
+
+		.progress-bar {
+			height: 100%;
+			background-color: #3498db;
+			width: 0%;
+			text-align: center;
+			line-height: 25px;
+			color: white;
+			font-size: 0.8rem;
+			transition: width 0.6s ease;
+		}
+
+		.week-progress-container {
+			display: flex;
+			height: 25px;
+			border-radius: 20px;
+			overflow: hidden;
+			margin-bottom: 1rem;
+		}
+
+		.progress-segment {
+			height: 100%;
+			text-align: center;
+			line-height: 25px;
+			color: white;
+			font-size: 0.8rem;
+			width: 0%;
+		}
+
+		.week1 {
+			background-color: #3498db;
+		}
+
+		.week2 {
+			background-color: #2ecc71;
+		}
+
+		.week3 {
+			background-color: #f1c40f;
+		}
+
+		.week4 {
+			background-color: #e67e22;
+		}
+
+		/* Bounce animation */
+		@keyframes bounce {
+			0% {
+				transform: scaleX(0);
+			}
+
+			60% {
+				transform: scaleX(1.1);
+			}
+
+			80% {
+				transform: scaleX(0.95);
+			}
+
+			100% {
+				transform: scaleX(1);
+			}
+		}
+
+		.bounce {
+			animation: bounce 0.6s ease forwards;
+			transform-origin: left;
+		}
+	</style>
+</head>
+
+<body>
+
+	<header>
+		<h1>4-Week Bodyweight Resistance Training Plan</h1>
+		<p>3 Days per Week • Bodyweight Only • Home Routine</p>
+	</header>
+
+	<div class="container">
+		<h2>Overall Progress</h2>
+		<div class="progress-container">
+			<div class="progress-bar" id="overall-progress">0%</div>
+		</div>
+
+		<h2>Weekly Progress</h2>
+		<div class="week-progress-container">
+			<div class="progress-segment week1" id="seg1">0%</div>
+			<div class="progress-segment week2" id="seg2">0%</div>
+			<div class="progress-segment week3" id="seg3">0%</div>
+			<div class="progress-segment week4" id="seg4">0%</div>
+		</div>
+
+		<div class="workout">
+			<h2>Workout A</h2>
+			<ul>
+				<li>Bodyweight Squats – 3 × 12–15</li>
+				<li>Push-ups (regular or knee) – 3 × 8–12</li>
+				<li>Glute Bridges – 3 × 15</li>
+				<li>Plank – 3 × 20–40 sec</li>
+				<li>Superman – 2 × 12–15</li>
+			</ul>
+		</div>
+
+		<div class="workout">
+			<h2>Workout B</h2>
+			<ul>
+				<li>Reverse Lunges – 3 × 10–12 / leg</li>
+				<li>Incline Push-ups – 3 × 10–15</li>
+				<li>Side Plank – 3 × 20–30 sec / side</li>
+				<li>Wall Sit – 3 × 20–45 sec</li>
+				<li>Bird Dog – 2 × 10–12 / side</li>
+			</ul>
+		</div>
+
+		<div class="workout">
+			<h2>Weekly Tracker (Tap to Check & Add Notes)</h2>
+			<table id="tracker">
+				<tr>
+					<th>Week</th>
+					<th>Day</th>
+					<th>Workout</th>
+					<th>Done</th>
+					<th>Notes</th>
+				</tr>
+			</table>
+		</div>
+	</div>
+
+	<script>
+		const schedule = [
+			["Week 1", "Monday", "A"],
+			["", "Wednesday", "B"],
+			["", "Friday", "A"],
+			["Week 2", "Monday", "A"],
+			["", "Wednesday", "B"],
+			["", "Friday", "B"],
+			["Week 3", "Monday", "A"],
+			["", "Wednesday", "B"],
+			["", "Friday", "A"],
+			["Week 4", "Monday", "A"],
+			["", "Wednesday", "B"],
+			["", "Friday", "B"]
+		];
+
+		const table = document.getElementById("tracker");
+		const overallBar = document.getElementById("overall-progress");
+
+		schedule.forEach((row, index) => {
+			const tr = document.createElement("tr");
+
+			const week = document.createElement("td");
+			week.textContent = row[0];
+			tr.appendChild(week);
+
+			const day = document.createElement("td");
+			day.textContent = row[1];
+			tr.appendChild(day);
+
+			const workout = document.createElement("td");
+			workout.textContent = row[2];
+			tr.appendChild(workout);
+
+			const doneCell = document.createElement("td");
+			const checkbox = document.createElement("input");
+			checkbox.type = "checkbox";
+			checkbox.id = "cb_" + index;
+			doneCell.appendChild(checkbox);
+			tr.appendChild(doneCell);
+
+			const notesCell = document.createElement("td");
+			const noteBox = document.createElement("textarea");
+			noteBox.id = "note_" + index;
+			notesCell.appendChild(noteBox);
+			tr.appendChild(notesCell);
+
+			table.appendChild(tr);
+		});
+
+		function updateProgress() {
+			const segments = [document.getElementById("seg1"),
+				document.getElementById("seg2"),
+				document.getElementById("seg3"),
+				document.getElementById("seg4")
+			];
+			let totalDone = 0;
+			schedule.forEach((_, i) => {
+				const cb = document.getElementById("cb_" + i);
+				if (cb.checked) totalDone++;
+			});
+
+			// Overall progress with smooth transition
+			const overallPercent = Math.round((totalDone / schedule.length) * 100);
+			overallBar.style.width = overallPercent + "%";
+			overallBar.textContent = overallPercent + "%";
+
+			// Weekly segments with bounce effect
+			for (let w = 0; w < 4; w++) {
+				let done = 0;
+				for (let i = w * 3; i < w * 3 + 3; i++) {
+					const cb = document.getElementById("cb_" + i);
+					if (cb.checked) done++;
+				}
+				const percent = Math.round((done / 3) * 100);
+				const seg = segments[w];
+				seg.classList.remove("bounce"); // reset
+				void seg.offsetWidth; // trigger reflow
+				seg.style.width = percent + "%";
+				seg.textContent = percent + "%";
+				seg.classList.add("bounce");
+			}
+		}
+
+		// Local storage
+		document.querySelectorAll("input[type='checkbox'], textarea").forEach(el => {
+			const key = el.id;
+			if (localStorage.getItem(key)) {
+				if (el.type === "checkbox") el.checked = localStorage.getItem(key) === "true";
+				else el.value = localStorage.getItem(key);
+			}
+			el.addEventListener("input", () => {
+				localStorage.setItem(key, el.type === "checkbox" ? el.checked : el.value);
+				updateProgress();
+			});
+		});
+
+		updateProgress();
+	</script>
+
+</body>
+
+</html>
